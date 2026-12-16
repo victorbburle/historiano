@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historiano — Design Gráfico no Brasil</title>
+<meta name="description" content="Site da revista Historiano, edição 00: Design Gráfico no Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Figtree:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&amp;family=Jost:wght@100;200&amp;family=Yellowtail&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3EFE6}
+a{color:#E3262A}a:hover{color:#B3161A}
+.site{--ink:#262626;--cream:#F3EFE6;--red:#E3262A;--orange:#E2650F;--yellow:#F2CB05;--green:#01553C;--blue:#1683BC;--purple:#4C51A1;--pink:#CF4590;--sky:#A9DDF5;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:clip}
+.site *{box-sizing:border-box}
+.display{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+.script{font-family:'Yellowtail',cursive;font-weight:400;text-transform:none;letter-spacing:0}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:clamp(16px,4vw,56px)}
+.site :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* ---------- NAV ---------- */
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:22px}
+.logo{font-family:'Jost',sans-serif;font-weight:200;font-size:30px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.logo:hover{color:var(--ink)}
+.nav-links{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.nav-links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;position:relative;padding:12px 0}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--ink);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-3px) rotate(-2deg)}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}
+.btn-red:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding-bottom:clamp(48px,7vw,96px)}
+.hist{font-family:'Jost',sans-serif;font-weight:100;font-size:clamp(64px,15.5vw,236px);line-height:.9;letter-spacing:-.035em;margin:clamp(8px,2vw,24px) 0 0;animation:track 1.6s cubic-bezier(.2,.7,.1,1) backwards}
+@keyframes track{from{letter-spacing:.35em;opacity:0;filter:blur(14px)}}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:500;margin-top:14px;animation:fadeUp .8s .5s backwards}
+.meta b{font-weight:800}
+.meta span.sep{width:1px;background:var(--ink);opacity:.5}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(24px,4vw,48px)}
+.big{font-size:clamp(76px,12.5vw,200px);color:var(--red);margin:0;display:flex;flex-direction:column}
+.big .row{display:flex;flex-wrap:nowrap}
+.L{display:inline-block;animation:drop .9s cubic-bezier(.2,.9,.25,1.25) backwards;transition:transform .3s cubic-bezier(.3,1.8,.5,1),color .2s;cursor:default}
+.L:hover{transform:translateY(-12%) rotate(-8deg);color:var(--ink)}
+@keyframes drop{from{transform:translateY(-140%) rotate(-25deg);opacity:0}60%{opacity:1}}
+.tag{display:inline-block;align-self:flex-start;background:var(--yellow);color:var(--ink);font-size:clamp(28px,4.2vw,62px);padding:.08em .22em .02em;margin-top:.12em;transform:rotate(-3deg);box-shadow:6px 6px 0 var(--ink);animation:stamp .7s 1.35s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes stamp{from{transform:scale(2.6) rotate(-16deg);opacity:0}}
+.lede{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:30em;margin:32px 0 28px;font-style:italic;font-weight:500;animation:fadeUp .8s 1.6s backwards}
+.cta{display:flex;flex-wrap:wrap;gap:12px;animation:fadeUp .8s 1.8s backwards}
+
+.cover-stage{position:relative;aspect-ratio:1/1.12;width:100%;max-width:560px;justify-self:center}
+.cover{position:absolute;left:16%;top:6%;width:66%;aspect-ratio:595/842;box-shadow:0 40px 80px -20px rgba(38,38,38,.45),0 12px 24px -12px rgba(38,38,38,.4);animation:coverIn 1.2s .3s cubic-bezier(.2,.8,.2,1) backwards,sway 7s 1.5s ease-in-out infinite;transform:rotate(4deg);z-index:2;display:block;background:#fff}
+@keyframes coverIn{from{transform:translateY(40%) rotate(22deg);opacity:0}}
+@keyframes sway{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-14px)}}
+.sh{position:absolute;animation:pop .8s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+.sh>i{display:block;width:100%;height:100%}
+.f1{animation:float1 6s ease-in-out infinite}
+.f2{animation:float2 8s ease-in-out infinite}
+.f3{animation:spin 18s linear infinite}
+@keyframes float1{50%{transform:translate(10px,-18px) rotate(8deg)}}
+@keyframes float2{50%{transform:translate(-14px,12px) rotate(-10deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- MARQUEE ---------- */
+.mq{background:var(--ink);color:var(--cream);overflow:hidden;padding:18px 0;transform:rotate(-2deg) scale(1.04);margin-block:clamp(16px,3vw,40px)}
+.mq.alt{background:var(--yellow);color:var(--ink);transform:rotate(1.5deg) scale(1.04);margin-top:-30px}
+.mq-track{display:flex;width:max-content;animation:mq 28s linear infinite}
+.mq.alt .mq-track{animation-direction:reverse;animation-duration:34s}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-item{display:flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(34px,4.6vw,64px)}
+.dia{width:.42em;height:.42em;background:currentColor;transform:rotate(45deg);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.c-red{color:#FF5A5E}.c-orange{color:#FF9A4D}.c-yellow{color:var(--yellow)}.c-green{color:#3FD39A}.c-blue{color:#5FC2F2}.c-purple{color:#A9ADFF}.c-pink{color:#FF85C6}
+
+/* ---------- SECTION HEADS ---------- */
+.sec{padding-block:clamp(64px,9vw,128px)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.kicker::before{content:"";width:36px;height:3px;background:currentColor}
+.h2{font-size:clamp(56px,9vw,140px);margin:14px 0 0}
+
+/* ---------- SUMÁRIO ---------- */
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));margin-top:clamp(32px,5vw,64px)}
+.band{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:clamp(150px,15vw,200px);padding:28px clamp(20px,3vw,40px);color:#fff;border:0;text-align:left;cursor:pointer;font-family:inherit;width:100%}
+.band::before{content:"";position:absolute;top:-10%;bottom:-10%;left:12%;width:62%;background:rgba(255,255,255,.14);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.band:hover::before,.band:focus-visible::before{transform:translateX(42%) scale(1.25) rotate(90deg)}
+.band .bt{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.band .bt .display{font-size:clamp(40px,4.6vw,66px);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.band:hover .bt .display{transform:translateX(10px) skewX(-6deg)}
+.band .script{font-size:clamp(24px,2.2vw,30px);opacity:.95}
+.band .num{position:relative;font-size:clamp(56px,6vw,92px);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.band:hover .num{transform:translateY(-14px) rotate(-8deg) scale(1.1)}
+.band .go{position:absolute;right:clamp(20px,3vw,40px);top:18px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(-8px);transition:.3s}
+.band:hover .go,.band:focus-visible .go{opacity:1;transform:none}
+.b-ink{background:#2B2B2B}.b-orange{background:var(--orange)}.b-red{background:var(--red)}.b-blue{background:var(--blue)}.b-yellow{background:var(--yellow);color:var(--ink)}.b-green{background:var(--green)}.b-purple{background:var(--purple)}.b-pink{background:var(--pink)}
+
+/* ---------- CONTEXTO / TIMELINE ---------- */
+.ctx{background:#2B2B2B;color:var(--cream);position:relative;overflow:hidden}
+.ctx .sun{position:absolute;width:clamp(420px,60vw,860px);aspect-ratio:1;border-radius:50%;background:var(--yellow);right:-18%;top:-22%;animation:spin 60s linear infinite}
+.ctx .sun::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 80%,rgba(43,43,43,.12) 80% 100%)}
+.ctx .wrap{position:relative}
+.ctx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,80px);align-items:end}
+.ctx .h2{color:var(--cream);font-size:clamp(64px,11vw,176px)}
+.ctx .h2 .y{color:var(--yellow);display:block}
+.pull{font-size:clamp(22px,2.3vw,32px);line-height:1.3;font-style:italic;font-weight:500;max-width:22em;padding:22px 26px;background:#2B2B2B;border-left:0}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(56px,8vw,112px);padding-top:56px}
+.tl-line{position:absolute;left:0;right:0;top:15px;height:4px;background:var(--yellow);transform-origin:left}
+.tl-item{position:relative}
+.tl-dot{position:absolute;top:-56px;left:0;width:34px;height:34px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 8px #2B2B2B;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.tl-item:hover .tl-dot{transform:scale(1.5)}
+.tl-y{font-size:clamp(36px,4vw,60px);color:var(--yellow);transition:transform .35s}
+.tl-item:hover .tl-y{transform:translateX(8px)}
+.tl-t{font-weight:700;font-size:18px;margin:10px 0 6px}
+.tl-d{font-size:15px;line-height:1.5;opacity:.82;margin:0}
+.br-box{margin-top:clamp(56px,8vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px;align-items:center}
+.br-box h3{font-size:clamp(40px,5vw,72px);margin:0;color:var(--red)}
+.br-box p{font-size:17px;line-height:1.6;margin:12px 0 0;opacity:.9;max-width:34em}
+.names{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--cream);border-radius:999px;font-weight:700;font-size:16px;transition:background .2s,color .2s,transform .3s cubic-bezier(.3,1.8,.5,1)}
+.chip:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink);transform:rotate(-4deg) scale(1.06)}
+
+/* ---------- VOZES ---------- */
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px;margin-top:clamp(40px,5vw,64px)}
+.vc{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:400px;padding:34px 30px 30px;color:#fff;transition:transform .45s cubic-bezier(.3,1.5,.5,1),box-shadow .45s;box-shadow:0 0 0 rgba(0,0,0,0)}
+.vc:nth-child(odd){transform:rotate(-1.6deg)}
+.vc:nth-child(even){transform:rotate(1.4deg)}
+.vc:hover{transform:rotate(0) translateY(-12px);box-shadow:14px 18px 0 var(--ink)}
+.vc .q{font-family:'Anton',sans-serif;font-size:120px;line-height:.6;height:52px;opacity:.95}
+.vc blockquote{margin:0;font-weight:800;font-size:clamp(21px,1.8vw,25px);line-height:1.28}
+.vc .who{display:flex;flex-direction:column;gap:2px}
+.vc .who .display{font-size:34px}
+.vc .who .script{font-size:30px}
+.vc .read{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.18);color:inherit;border:2px solid currentColor;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;transition:background .2s,color .2s}
+.vc .read:hover{background:#fff;color:var(--ink)}
+.vc.b-yellow .read:hover{background:var(--ink);color:var(--yellow)}
+
+/* ---------- LEITOR ---------- */
+.reader{background:#1E1E1E;color:var(--cream)}
+.reader .h2{color:var(--cream)}
+.reader .h2 .r{color:var(--red)}
+.stage{position:relative;margin-top:clamp(32px,4vw,56px)}
+.stage.full{position:fixed;inset:0;z-index:50;margin:0;background:#141414;padding:20px clamp(12px,3vw,32px);display:flex;flex-direction:column;justify-content:center}
+.book-wrap{position:relative;display:flex;justify-content:center;padding-block:12px}
+.book{position:relative;width:min(100%,calc((100vh - 230px)*1.414),1180px);aspect-ratio:1190/842;perspective:2600px;transition:transform .85s cubic-bezier(.645,.045,.355,1)}
+.book.one{width:min(100%,calc((100vh - 250px)*.707),520px);aspect-ratio:595/842}
+.stage.full .book{width:min(100%,calc((100vh - 150px)*1.414))}
+.stage.full .book.one{width:min(100%,calc((100vh - 170px)*.707))}
+.half{position:absolute;top:0;height:100%;width:50%}
+.half.l{left:0}.half.r{left:50%}.half.one{left:0;width:100%}
+.pg{background-repeat:no-repeat;background-color:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.pg.full{background-size:100% 100%}
+.pg.l{background-size:200% 100%;background-position:0 0}
+.pg.r{background-size:200% 100%;background-position:100% 0}
+.pg.empty{background:transparent;box-shadow:none}
+.pg.blank{background:#EDE7DA}
+.half.l.pg::after,.face.back.pg.l::after,.face.front.pg.l::after{content:"";position:absolute;top:0;bottom:0;right:0;width:9%;background:linear-gradient(to left,rgba(0,0,0,.2),rgba(0,0,0,0));pointer-events:none}
+.half.r.pg::after,.face.front.pg.r::after,.face.back.pg.r::after{content:"";position:absolute;top:0;bottom:0;left:0;width:9%;background:linear-gradient(to right,rgba(0,0,0,.22),rgba(0,0,0,0));pointer-events:none}
+.half.pg.empty::after{display:none}
+.leaf{position:absolute;top:0;height:100%;width:50%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.645,.045,.355,1);z-index:5}
+.leaf.next{left:50%;transform-origin:left center}
+.leaf.prev{left:0;transform-origin:right center}
+.leaf.one{left:0;width:100%;transform-origin:left center}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.zone{position:absolute;top:0;height:100%;width:50%;background:transparent;border:0;cursor:pointer;z-index:8;padding:0}
+.zone.zl{left:0;cursor:w-resize}.zone.zr{left:50%;cursor:e-resize}
+.zone:disabled{cursor:default}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 16px;margin-top:22px}
+.rbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--cream);background:transparent;color:var(--cream);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:background .2s,color .2s,transform .25s cubic-bezier(.3,1.8,.5,1)}
+.rbtn:hover:not(:disabled){background:var(--cream);color:#1E1E1E;transform:scale(1.06)}
+.rbtn:disabled{opacity:.3;cursor:default}
+.rbtn.solid{background:var(--red);border-color:var(--red)}
+.rbtn.solid:hover:not(:disabled){background:var(--cream);border-color:var(--cream)}
+.plabel{min-width:150px;text-align:center;font-family:'Anton',sans-serif;font-size:26px;letter-spacing:.02em;text-transform:uppercase}
+.prog{height:4px;background:rgba(243,239,230,.15);margin-top:20px;border-radius:4px;overflow:hidden;max-width:720px;margin-inline:auto}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,#E3262A,#E2650F,#F2CB05,#01553C,#1683BC,#4C51A1,#CF4590);transition:width .85s cubic-bezier(.645,.045,.355,1)}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:22px 2px 10px;margin-top:8px;scrollbar-width:thin;scrollbar-color:#555 transparent}
+.stage.full .thumbs{display:none}
+.th{flex:none;height:72px;aspect-ratio:1190/842;border:0;padding:0;cursor:pointer;background-size:cover;background-position:center;background-color:#fff;outline:3px solid transparent;outline-offset:3px;opacity:.55;transition:opacity .2s,transform .25s,outline-color .2s}
+.th.single{aspect-ratio:595/842}
+.th:hover{opacity:1;transform:translateY(-4px)}
+.th.on{opacity:1;outline-color:var(--yellow)}
+.hint{font-size:14px;opacity:.7;text-align:center;margin:12px 0 0}
+
+/* ---------- EXPEDIENTE ---------- */
+.rainbow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));height:14px}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px 32px;margin-top:40px}
+.exp h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;margin:0 0 8px;color:var(--red)}
+.exp p{margin:0;font-size:16px;line-height:1.6}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;padding-block:48px 40px;border-top:2px solid var(--ink);margin-top:clamp(48px,6vw,80px)}
+.foot .logo{font-size:clamp(48px,8vw,104px);line-height:.9}
+.foot small{font-size:14px;font-weight:500}
+
+.fab{position:fixed;right:clamp(14px,2.5vw,32px);bottom:clamp(14px,2.5vw,32px);z-index:40;box-shadow:6px 6px 0 var(--ink);animation:fadeUp .6s 2.4s backwards}
+.fab:hover{transform:translateY(-3px) rotate(-3deg)}
+
+/* ---------- SCROLL-DRIVEN ---------- */
+@supports (animation-timeline: view()){
+  .rv{animation:rise both cubic-bezier(.2,.7,.2,1);animation-timeline:view();animation-range:entry 0% cover 28%}
+  .band:nth-child(odd){animation:inL both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  .band:nth-child(even){animation:inR both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  .tl-line{animation:draw both linear;animation-timeline:view();animation-range:entry 20% cover 55%}
+  .vc{animation:card both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  .vc:nth-child(odd){--r:-1.6deg}.vc:nth-child(even){--r:1.4deg}
+  .par{animation:par linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+  .grow{animation:grow both;animation-timeline:view();animation-range:entry 0% cover 45%}
+}
+@keyframes rise{from{opacity:0;transform:translateY(90px) scale(.96)}}
+@keyframes inL{from{transform:translateX(-60%) skewX(10deg);opacity:0}}
+@keyframes inR{from{transform:translateX(60%) skewX(-10deg);opacity:0}}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes card{from{opacity:0;transform:translateY(120px) rotate(calc(var(--r) * 6))}to{transform:rotate(var(--r))}}
+@keyframes par{to{transform:translateY(-140px) rotate(20deg)}}
+@keyframes grow{from{transform:scale(.6);letter-spacing:.2em;opacity:0}}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:72px}
+  .tl-line{display:none}
+}
+@media (max-width:520px){
+  .tl{grid-template-columns:minmax(0,1fr)}
+  .nav-links a.hide-sm{display:none}
+  .vc{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .site *,.site *::before,.site *::after{animation:none !important;transition-duration:.01ms !important}
+}
+
+/* page images */
+.im1{background-image:url(img/p01.jpg)}
+.im2{background-image:url(img/p02.jpg)}
+.im3{background-image:url(img/p03.jpg)}
+.im4{background-image:url(img/p04.jpg)}
+.im5{background-image:url(img/p05.jpg)}
+.im6{background-image:url(img/p06.jpg)}
+.im7{background-image:url(img/p07.jpg)}
+.im8{background-image:url(img/p08.jpg)}
+.im9{background-image:url(img/p09.jpg)}
+.im10{background-image:url(img/p10.jpg)}
+.im11{background-image:url(img/p11.jpg)}
+.im12{background-image:url(img/p12.jpg)}
+.im13{background-image:url(img/p13.jpg)}
+.im14{background-image:url(img/p14.jpg)}
+.im15{background-image:url(img/p15.jpg)}
+.im16{background-image:url(img/p16.jpg)}
+.im17{background-image:url(img/p17.jpg)}
+.im18{background-image:url(img/p18.jpg)}
+.im19{background-image:url(img/p19.jpg)}
+.im20{background-image:url(img/p20.jpg)}
+.im21{background-image:url(img/p21.jpg)}
+</style>
+</head>
+<body>
+
+<div class="site">
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="topo">
+<div class="wrap">
+<nav class="nav" aria-label="Principal">
+<a class="logo" href="#topo">Historiano</a>
+<div class="nav-links">
+<a href="#sumario">Sumário</a>
+<a href="#contexto" class="hide-sm">Contexto</a>
+<a href="#vozes" class="hide-sm">Entrevistas</a>
+<a href="#leitor" class="btn btn-red">Ler a revista</a>
+</div>
+</nav>
+
+<h1 class="hist">Historiano</h1>
+<div class="meta"><span><b>2025.1</b> | DESIGN</span><span>Projeto Gráfico · História e Teoria do Design · Técnicas de Ideação</span><span><b>Edição 00</b> | maio de 2025</span></div>
+
+<div class="hero-grid">
+<div style="display: flex; flex-direction: column">
+<h2 class="big display" aria-label="Design gráfico no Brasil">
+<span class="row" aria-hidden="true"><span class="L" style="animation-delay: .35s">D</span><span class="L" style="animation-delay: .42s">E</span><span class="L" style="animation-delay: .49s">S</span><span class="L" style="animation-delay: .56s">I</span><span class="L" style="animation-delay: .63s">G</span><span class="L" style="animation-delay: .70s">N</span></span>
+<span class="row" aria-hidden="true"><span class="L" style="animation-delay: .62s">G</span><span class="L" style="animation-delay: .69s">R</span><span class="L" style="animation-delay: .76s">Á</span><span class="L" style="animation-delay: .83s">F</span><span class="L" style="animation-delay: .90s">I</span><span class="L" style="animation-delay: .97s">C</span><span class="L" style="animation-delay: 1.04s">O</span></span>
+<span class="tag display" aria-hidden="true">No Brasil</span>
+</h2>
+<p class="lede">Design por si só é uma palavra que ninguém sabe direito o que significa. Design gráfico não vai por um caminho muito diferente… Oito conversas, sete designers, um país inteiro de linguagem visual.</p>
+<div class="cta">
+<a href="#leitor" class="btn btn-red">Folhear a edição
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#sumario" class="btn btn-ghost">Ver sumário</a>
+</div>
+</div>
+
+<div class="cover-stage" aria-hidden="true">
+<div class="sh par" style="left: 0; top: 2%; width: 28%; aspect-ratio: 1; animation-delay: 1.1s"><i class="f3" style="background: #4C51A1; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)"></i></div>
+<div class="sh" style="right: 0; top: 0; width: 26%; aspect-ratio: 1; animation-delay: 1.2s"><i class="f1" style="background: #F2CB05; border-radius: 50%"></i></div>
+<div class="sh par" style="right: -2%; top: 38%; width: 30%; aspect-ratio: 1.15; animation-delay: 1.3s"><i class="f2" style="background: #1683BC; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)"></i></div>
+<div class="sh" style="left: 4%; bottom: 4%; width: 34%; aspect-ratio: 2; animation-delay: 1.4s"><i class="f1" style="background: #01553C; border-radius: 999px 999px 0 0"></i></div>
+<div class="sh" style="left: -3%; top: 44%; width: 22%; aspect-ratio: 1; animation-delay: 1.5s"><i class="f2" style="background: #E2650F; border-radius: 50%; box-shadow: inset 0 0 0 18px #E2650F, inset 0 0 0 60px #9A6A2E"></i></div>
+<div class="sh" style="right: 10%; bottom: 0; width: 26%; aspect-ratio: 1; animation-delay: 1.6s"><i class="f1" style="background: #CF4590; clip-path: polygon(0 0, 100% 100%, 100% 0, 0 100%)"></i></div>
+<div class="sh par" style="left: 40%; bottom: -4%; width: 20%; aspect-ratio: 1; animation-delay: 1.7s"><i class="f3" style="background: #262626; clip-path: polygon(50% 0, 100% 100%, 0 100%)"></i></div>
+<div class="sh" style="left: 30%; top: -4%; width: 14%; aspect-ratio: 1; animation-delay: 1.8s"><i class="f2" style="background: #E3262A; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%)"></i></div>
+<img class="cover" src="img/p01.jpg" alt="Capa da Historiano, edição 00: Design Gráfico no Brasil">
+</div>
+</div>
+</div>
+</header>
+
+<!-- ================= MARQUEE ================= -->
+<div class="mq" aria-hidden="true">
+<div class="mq-track display" id="mq1"></div>
+</div>
+<div class="mq alt" aria-hidden="true">
+<div class="mq-track display" id="mq2"></div>
+</div>
+
+<!-- ================= SUMÁRIO ================= -->
+<section class="sec" id="sumario" style="padding-bottom: 0">
+<div class="wrap">
+<span class="kicker rv">Edição 00</span>
+<h2 class="h2 display rv">Sumário</h2>
+</div>
+<div class="sum-grid" id="sum">
+
+</div>
+</section>
+
+<!-- ================= CONTEXTO ================= -->
+<section class="sec ctx" id="contexto">
+<div class="sun" aria-hidden="true"></div>
+<div class="wrap">
+<div class="ctx-grid">
+<div>
+<span class="kicker rv" style="color: #F2CB05">Contexto</span>
+<h2 class="h2 display rv">O que é<span class="y">design gráfico</span></h2>
+</div>
+<p class="pull rv">“A arte ou o trabalho de comunicar ideias usando imagens, cores e palavras em propagandas, livros, revistas etc.” Uma definição minimalista para um campo tão antigo, diverso e plural.</p>
+</div>
+
+<div class="tl">
+<div class="tl-line" aria-hidden="true"></div>
+<div class="tl-item rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-y display">40.000 a.C.</div><p class="tl-t">Pinturas rupestres</p><p class="tl-d">Pela primeira vez o ser humano usa imagens para comunicar algo.</p></div>
+<div class="tl-item rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-y display">1455</div><p class="tl-t">Prensa de tipos móveis de Gutenberg</p><p class="tl-d">Nasce o design gráfico como existe no imaginário popular.</p></div>
+<div class="tl-item rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-y display">Anos 1950</div><p class="tl-t">Escritórios de identidade no Brasil</p><p class="tl-d">Logos e identidades visuais nacionais marcam o início oficial do design gráfico brasileiro.</p></div>
+<div class="tl-item rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-y display">1994</div><p class="tl-t">Lançamento do primeiro smartphone</p><p class="tl-d">O design gráfico se divide entre o físico e o digital.</p></div>
+</div>
+
+<div class="br-box">
+<div class="rv">
+<h3 class="display">E no Brasil?</h3>
+<p>Entre os principais expoentes do design gráfico brasileiro estão Alexandre Wollner, um dos fundadores da Escola Superior de Desenho Industrial, o pernambucano Aloísio Magalhães, Ruth Klotzel e Mary Vieira. Hoje, iniciativas como a Bienal Brasileira de Design Gráfico trazem prestígio e visibilidade ao cenário.</p>
+</div>
+<div class="names rv">
+<span class="chip">Alexandre Wollner</span>
+<span class="chip">Aloísio Magalhães</span>
+<span class="chip">Ruth Klotzel</span>
+<span class="chip">Mary Vieira</span>
+<span class="chip">ESDI</span>
+<span class="chip">Bienal Brasileira de Design Gráfico</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ================= VOZES ================= -->
+<section class="sec" id="vozes">
+<div class="wrap">
+<span class="kicker rv">Entrevistas</span>
+<h2 class="h2 display rv">Sete vozes</h2>
+<div class="voices" id="voices">
+
+</div>
+</div>
+</section>
+
+<!-- ================= LEITOR ================= -->
+<section class="sec reader" id="leitor">
+<div class="wrap">
+<span class="kicker rv" style="color: #F2CB05">Leia aqui mesmo</span>
+<h2 class="h2 display rv">Folheie a <span class="r">edição 00</span></h2>
+
+<div class="stage" id="stage">
+<p class="hint">Clique na metade direita da página para avançar, na esquerda para voltar. No celular, deslize.</p>
+</div>
+</div>
+</section>
+
+<!-- ================= EXPEDIENTE ================= -->
+<div class="rainbow" aria-hidden="true"><i style="background: #2B2B2B"></i><i style="background: #E2650F"></i><i style="background: #E3262A"></i><i style="background: #1683BC"></i><i style="background: #F2CB05"></i><i style="background: #01553C"></i><i style="background: #4C51A1"></i><i style="background: #CF4590"></i></div>
+<footer class="sec" style="padding-bottom: 0">
+<div class="wrap">
+<span class="kicker rv">Quem fez</span>
+<h2 class="h2 display rv">Expediente</h2>
+<div class="exp">
+<div class="rv"><h4>Capa</h4><p>Emmanoel Melo</p></div>
+<div class="rv"><h4>Introdução</h4><p>Darci Ayres</p></div>
+<div class="rv"><h4>Sumário</h4><p>Clara Maria<br>Darci Ayres<br>Maria Clara Borges</p></div>
+<div class="rv"><h4>Entrevistas</h4><p>Clara Maria<br>Emmanoel Melo<br>Júlia Gondim<br>Maria Clara Borges<br>Victor Burle</p></div>
+<div class="rv"><h4>Diagramação</h4><p>Clara Maria<br>Darci Ayres<br>Emmanoel Melo<br>João Pedro<br>Júlia Gondim<br>Maria Clara Borges<br>Victor Burle</p></div>
+<div class="rv"><h4>Imagens</h4><p>João Pedro</p></div>
+<div class="rv"><h4>Revisão de textos</h4><p>Júlia Gondim</p></div>
+<div class="rv"><h4>Revisão geral</h4><p>Emmanoel Melo</p></div>
+</div>
+<div class="foot">
+<a class="logo" href="#topo">Historiano</a>
+<small>Edição 00 · maio de 2025 · Design 2025.1 — Projeto Gráfico, História e Teoria do Design, Técnicas de Ideação</small>
+</div>
+</div>
+</footer>
+
+<a href="#leitor" class="btn btn-red fab">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"></path></svg>
+Ler a revista</a>
+
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+
+  /* ---------- static lists ---------- */
+  var words = [['Editorial','c-orange'],['Ilustração','c-red'],['Tipografia','c-blue'],['Capa de álbum','c-yellow'],['Estamparia','c-green'],['ID Visual','c-purple'],['Interfaces','c-pink'],['Design gráfico no Brasil','']];
+  $('mq1').innerHTML = words.concat(words).map(function (w) {
+    return '<span class="mq-item"><span class="' + w[1] + '">' + esc(w[0]) + '</span><span class="dia"></span></span>';
+  }).join('');
+  var w2 = ['Historiano','Edição 00','Maio de 2025','Do analógico ao digital'];
+  w2 = w2.concat(w2); w2 = w2.concat(w2);
+  $('mq2').innerHTML = w2.map(function (t) {
+    return '<span class="mq-item"><span>' + esc(t) + '</span><span class="dia"></span></span>';
+  }).join('');
+
+  var sections = [
+    ['O que é design','Contexto','06',3,'b-ink'],
+    ['Capa de álbum','Maria Cau Levy','22',11,'b-yellow'],
+    ['Editorial','Gisela Abad','08',4,'b-orange'],
+    ['Estamparia','Mariá Vilar','24',12,'b-green'],
+    ['Ilustração','Ina Carolina','12',6,'b-red'],
+    ['ID Visual','Luciana de Mari','28',14,'b-purple'],
+    ['Tipografia','Natália Amorim','16',8,'b-blue'],
+    ['Interfaces','Lívia Pastichi','32',16,'b-pink']
+  ];
+  $('sum').innerHTML = sections.map(function (s) {
+    return '<button type="button" class="band ' + s[4] + '" data-spread="' + s[3] + '" aria-label="Abrir ' + esc(s[0]) + ' na página ' + s[2] + '">' +
+      '<span class="go">Abrir na revista</span>' +
+      '<span class="bt"><span class="display">' + esc(s[0]) + '</span><span class="script">' + esc(s[1]) + '</span></span>' +
+      '<span class="num display">' + s[2] + '</span></button>';
+  }).join('');
+
+  var voices = [
+    ['Editorial','Gisela Abad','O livro não é o design, é o conteúdo. O papel do designer é fazer com que esse conteúdo seja lido, sentido, vivido.','08',4,'b-orange'],
+    ['Ilustração','Ina Carolina','Meu trabalho é como uma ponte entre a história e a imaginação dos leitores.','12',6,'b-red'],
+    ['Tipografia','Natália Amorim','Eu acho que a tipografia é uma forma de fazer poesia não necessariamente com as palavras, mas usando as palavras como suporte para mensagem visual.','16',8,'b-blue'],
+    ['Capa de álbum','Maria Cau Levy','Eu entrei no design gráfico por conta da música.','22',11,'b-yellow'],
+    ['Estamparia','Mariá Vilar','Às vezes são detalhes que mudam uma percepção.','24',12,'b-green'],
+    ['ID Visual','Luciana de Mari','O design de uma marca vai além do visual.','28',14,'b-purple'],
+    ['Interfaces','Lívia Pastichi','A gente precisa fazer com que as pessoas se enxerguem na entrega.','32',16,'b-pink']
+  ];
+  $('voices').innerHTML = voices.map(function (v) {
+    return '<article class="vc ' + v[5] + '"><div><div class="q" aria-hidden="true">“</div><blockquote>' + esc(v[2]) + '</blockquote></div>' +
+      '<div style="display:flex;flex-direction:column;gap:18px"><div class="who"><span class="display">' + esc(v[0]) + '</span><span class="script">' + esc(v[1]) + '</span></div>' +
+      '<button type="button" class="read" data-spread="' + v[4] + '">Ler entrevista · pág. ' + v[3] + '</button></div></article>';
+  }).join('');
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-spread]');
+    if (b) jump(+b.getAttribute('data-spread'), true);
+  });
+
+  /* ---------- reader ---------- */
+  var st = { s: 0, p: 0, flip: null, go: false, single: false, full: false };
+  var timer = null, x0 = null;
+
+  function pgCls(i) {
+    if (i == null || i < 0 || i > 39) return 'pg empty';
+    if (i === 0) return 'pg full im1';
+    if (i === 39) return 'pg full im21';
+    var k = Math.floor((i + 1) / 2) + 1;
+    return 'pg ' + (i % 2 === 1 ? 'l' : 'r') + ' im' + k;
+  }
+  function leftOf(s) { return s === 0 ? -1 : 2 * s - 1; }
+  function rightOf(s) { return s === 20 ? -1 : 2 * s; }
+
+  var ico = {
+    first: '<path d="M18 18l-6-6 6-6M7 6v12"></path>',
+    prev: '<path d="M15 18l-6-6 6-6"></path>',
+    next: '<path d="M9 18l6-6-6-6"></path>',
+    exitFull: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"></path>',
+    full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path>'
+  };
+  var svg = function (p) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+
+  var stage = $('stage');
+  var thumbsHtml = '';
+  for (var k = 1; k <= 21; k++) {
+    var sp = k === 1 ? 0 : k === 21 ? 20 : k - 1;
+    var lbl = k === 1 ? 'Capa' : k === 21 ? 'Contracapa' : 'Páginas ' + (2 * k - 2) + ' e ' + (2 * k - 1);
+    thumbsHtml += '<button type="button" role="listitem" class="th im' + k + (k === 1 || k === 21 ? ' single' : '') + '" data-go="' + sp + '" aria-label="' + lbl + '"></button>';
+  }
+  stage.insertAdjacentHTML('afterbegin',
+    '<div class="book-wrap"><div class="book" id="book">' +
+      '<div class="half l" id="hl"></div><div class="half r" id="hr"></div><div class="half one" id="h1"></div>' +
+      '<button type="button" class="zone zl" id="zl" aria-label="Página anterior"></button>' +
+      '<button type="button" class="zone zr" id="zr" aria-label="Próxima página"></button>' +
+    '</div></div>' +
+    '<div class="prog" aria-hidden="true"><i id="prog"></i></div>' +
+    '<div class="ctrl">' +
+      '<button type="button" class="rbtn" id="bFirst" aria-label="Voltar à capa">' + svg(ico.first) + '</button>' +
+      '<button type="button" class="rbtn" id="bPrev" aria-label="Página anterior">' + svg(ico.prev) + '</button>' +
+      '<span class="plabel" aria-live="polite" id="plabel"></span>' +
+      '<button type="button" class="rbtn solid" id="bNext" aria-label="Próxima página">' + svg(ico.next) + '</button>' +
+      '<button type="button" class="rbtn" id="bFull"></button>' +
+    '</div>' +
+    '<div class="thumbs" role="list" aria-label="Páginas" id="thumbs">' + thumbsHtml + '</div>');
+
+  var book = $('book'), hl = $('hl'), hr = $('hr'), h1 = $('h1'), leaf = null;
+
+  function render() {
+    var s = st.s, p = st.p, flip = st.flip, go = st.go, single = st.single, full = st.full;
+    var staticL = '', staticR = '', staticOne = '', front = '', back = '', leafCls = 'leaf', leafT = 'rotateY(0deg)';
+    if (single) {
+      staticOne = pgCls(flip === 'next' ? p + 1 : p);
+      if (flip === 'next') { front = pgCls(p); back = 'pg blank'; leafCls = 'leaf one'; leafT = go ? 'rotateY(-180deg)' : 'rotateY(0deg)'; }
+      if (flip === 'prev') { front = pgCls(p - 1); back = 'pg blank'; leafCls = 'leaf one'; leafT = go ? 'rotateY(0deg)' : 'rotateY(-180deg)'; }
+    } else {
+      staticL = pgCls(flip === 'prev' ? leftOf(s - 1) : leftOf(s));
+      staticR = pgCls(flip === 'next' ? rightOf(s + 1) : rightOf(s));
+      if (flip === 'next') { front = pgCls(rightOf(s)); back = pgCls(leftOf(s + 1)); leafCls = 'leaf next'; leafT = go ? 'rotateY(-180deg)' : 'rotateY(0deg)'; }
+      if (flip === 'prev') { front = pgCls(leftOf(s)); back = pgCls(rightOf(s - 1)); leafCls = 'leaf prev'; leafT = go ? 'rotateY(180deg)' : 'rotateY(0deg)'; }
+    }
+    var target = flip === 'next' ? s + 1 : flip === 'prev' ? s - 1 : s;
+    book.className = single ? 'book one' : 'book';
+    book.style.transform = single ? 'none' : target === 0 ? 'translateX(-25%)' : target === 20 ? 'translateX(25%)' : 'translateX(0)';
+    stage.className = full ? 'stage full' : 'stage';
+
+    hl.style.display = hr.style.display = single ? 'none' : '';
+    h1.style.display = single ? '' : 'none';
+    hl.className = 'half l ' + staticL;
+    hr.className = 'half r ' + staticR;
+    h1.className = 'half one ' + staticOne;
+
+    if (flip) {
+      if (!leaf) {
+        leaf = document.createElement('div');
+        leaf.innerHTML = '<div class="face front"></div><div class="face back"></div>';
+        book.insertBefore(leaf, $('zl'));
+      }
+      leaf.className = leafCls;
+      leaf.style.transform = leafT;
+      leaf.children[0].className = 'face front ' + front;
+      leaf.children[1].className = 'face back ' + back;
+    } else if (leaf) {
+      leaf.remove(); leaf = null;
+    }
+
+    var atStart = single ? p <= 0 : s <= 0;
+    var atEnd = single ? p >= 39 : s >= 20;
+    $('zl').disabled = $('bFirst').disabled = $('bPrev').disabled = atStart;
+    $('zr').disabled = $('bNext').disabled = atEnd;
+    $('plabel').textContent = single ? (p === 0 ? 'Capa' : p === 39 ? 'Contracapa' : 'Pág. ' + (p + 1))
+                                     : (s === 0 ? 'Capa' : s === 20 ? 'Contracapa' : 'Págs. ' + (2 * s) + '–' + (2 * s + 1));
+    $('prog').style.width = (single ? p / 39 : s / 20) * 100 + '%';
+    var bf = $('bFull');
+    bf.setAttribute('aria-label', full ? 'Sair da tela cheia' : 'Ler em tela cheia');
+    bf.innerHTML = svg(full ? ico.exitFull : ico.full) + '<span>' + (full ? 'Sair' : 'Tela cheia') + '</span>';
+    var ths = $('thumbs').children;
+    for (var i = 0; i < ths.length; i++) ths[i].classList.toggle('on', +ths[i].getAttribute('data-go') === s);
+  }
+  function set(o) { for (var key in o) st[key] = o[key]; render(); }
+
+  function turn(dir) {
+    if (st.flip) return;
+    if (st.single) {
+      if (dir === 'next' && st.p >= 39) return;
+      if (dir === 'prev' && st.p <= 0) return;
+    } else {
+      if (dir === 'next' && st.s >= 20) return;
+      if (dir === 'prev' && st.s <= 0) return;
+    }
+    set({ flip: dir, go: false });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { set({ go: true }); }); });
+    timer = setTimeout(function () {
+      if (st.single) {
+        var p = st.p + (dir === 'next' ? 1 : -1);
+        set({ p: p, s: Math.floor((p + 1) / 2), flip: null, go: false });
+      } else {
+        var s = st.s + (dir === 'next' ? 1 : -1);
+        set({ s: s, p: s === 0 ? 0 : 2 * s - 1, flip: null, go: false });
+      }
+    }, 870);
+  }
+  function jump(s, scroll) {
+    clearTimeout(timer);
+    set({ s: s, p: s === 0 ? 0 : 2 * s - 1, flip: null, go: false });
+    if (scroll) { var el = $('leitor'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+
+  $('zl').onclick = $('bPrev').onclick = function () { turn('prev'); };
+  $('zr').onclick = $('bNext').onclick = function () { turn('next'); };
+  $('bFirst').onclick = function () { jump(0, false); };
+  $('bFull').onclick = function () { set({ full: !st.full }); };
+  $('thumbs').onclick = function (e) { var b = e.target.closest('[data-go]'); if (b) jump(+b.getAttribute('data-go'), false); };
+  book.addEventListener('touchstart', function (e) { x0 = e.touches && e.touches[0] ? e.touches[0].clientX : null; }, { passive: true });
+  book.addEventListener('touchend', function (e) {
+    if (x0 == null || !e.changedTouches || !e.changedTouches[0]) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (dx < -40) turn('next'); else if (dx > 40) turn('prev');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && st.full) set({ full: false });
+  });
+
+  var mq = window.matchMedia('(max-width: 760px)');
+  var onMq = function () { set({ single: mq.matches }); };
+  if (mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq);
+  onMq();
+})();
+</script>
+</body>
+</html>
