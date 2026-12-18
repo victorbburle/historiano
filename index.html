@@ -125,7 +125,10 @@ a{color:#E3262A}a:hover{color:#B3161A}
 .chip:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink);transform:rotate(-4deg) scale(1.06)}
 
 /* ---------- VOZES ---------- */
-.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px;margin-top:clamp(40px,5vw,64px)}
+.voices{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:clamp(40px,5vw,64px)}
+.voices>.vc{flex:0 0 100%;min-width:0}
+@media (min-width:780px){.voices>.vc{flex-basis:calc((100% - 28px)/2)}}
+@media (min-width:1180px){.voices>.vc{flex-basis:calc((100% - 56px)/3)}}
 .vc{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:400px;padding:34px 30px 30px;color:#fff;transition:transform .45s cubic-bezier(.3,1.5,.5,1),box-shadow .45s;box-shadow:0 0 0 rgba(0,0,0,0)}
 .vc:nth-child(odd){transform:rotate(-1.6deg)}
 .vc:nth-child(even){transform:rotate(1.4deg)}
@@ -156,6 +159,7 @@ a{color:#E3262A}a:hover{color:#B3161A}
 .pg.full{background-size:100% 100%}
 .pg.l{background-size:200% 100%;background-position:0 0}
 .pg.r{background-size:200% 100%;background-position:100% 0}
+.pg.full.l,.pg.full.r{background-size:100% 100%;background-position:0 0}
 .pg.empty{background:transparent;box-shadow:none}
 .pg.blank{background:#EDE7DA}
 .half.l.pg::after,.face.back.pg.l::after,.face.front.pg.l::after{content:"";position:absolute;top:0;bottom:0;right:0;width:9%;background:linear-gradient(to left,rgba(0,0,0,.2),rgba(0,0,0,0));pointer-events:none}
